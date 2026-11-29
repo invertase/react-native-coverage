@@ -7,8 +7,8 @@ The repository uses Appium/WDIO cells, not Detox:
 - `yarn e2e:android`: Expo harness with Emma/Jacoco coverage.
 
 These commands are CI/operator-gated. Use a dedicated environment and never
-occupy RNFB slot2 or slot3. On Xcode 26, prefer a non-RNFB simulator such as
-`iPhone 17`.
+occupy RNFB slot2 or slot3. Prefer a non-RNFB simulator such as `iPhone 17`
+(CI targets the `xcode-27` runner image with `latest-stable` Xcode).
 
 Each iOS cell boots or reuses exactly one simulator, starts one Metro server,
 one filtered simulator log stream, and one Appium server at a time. WDIO
