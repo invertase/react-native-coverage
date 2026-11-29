@@ -15,9 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Expo SDK 58 requires Xcode 26.4+; macos-26 + latest-stable matches RNFB iOS e2e style.
+  # Expo SDK 58 requires Xcode 26.4+; hosted iOS uses xcode-27 + latest-stable.
   XCODE_VERSION: latest-stable
-  # Xcode 26.6 / macos-26 ships iPhone 17* devices (no plain iPhone 16). Matches RNFB.
+  # iPhone 17* devices (no plain iPhone 16 on recent images). Matches RNFB naming.
   IOS_DEVICE_NAME: iPhone 17
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
       MELLIFERA_PLACEMENT_TOKEN: ${{ secrets.MELLIFERA_PLACEMENT_TOKEN }}
     with:
       class: macos
-      default-runs-on: macos-26
+      default-runs-on: xcode-27
   route-nested:
     needs: unit
     if: ${{ needs.unit.result == 'success' }}
@@ -129,9 +129,25 @@ jobs:
           # (same pattern as RNFB tests_e2e_ios.yml).
           xcrun simctl list
 
+      # setup-ruby Ruby 3.3.14+ is built against Homebrew openssl@4 (>=4.1).
+      # GitHub xcode-27 already has it; Mellifera macos-self-hosted may not.
+      # https://github.com/ruby/setup-ruby/issues/981
+      - name: Ensure Homebrew openssl@4
+        # https://github.com/nick-fields/retry/releases
+        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v3.0.2
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 10
+          command: |
+            set -euo pipefail
+            brew install openssl@4
+            brew upgrade openssl@4
+            echo "openssl@4 prefix=$(brew --prefix openssl@4)"
+
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby/releases
-        uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0 # v1.342.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: '3.3'
 
@@ -182,7 +198,7 @@ jobs:
       MELLIFERA_PLACEMENT_TOKEN: ${{ secrets.MELLIFERA_PLACEMENT_TOKEN }}
     with:
       class: macos
-      default-runs-on: macos-26
+      default-runs-on: xcode-27
   e2e-ios-static:
     name: e2e / iOS static (Expo)
     runs-on: ${{ fromJSON(needs.route-ios-static.outputs.runs-on) }}
@@ -203,9 +219,25 @@ jobs:
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
 
+      # setup-ruby Ruby 3.3.14+ is built against Homebrew openssl@4 (>=4.1).
+      # GitHub xcode-27 already has it; Mellifera macos-self-hosted may not.
+      # https://github.com/ruby/setup-ruby/issues/981
+      - name: Ensure Homebrew openssl@4
+        # https://github.com/nick-fields/retry/releases
+        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v3.0.2
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 10
+          command: |
+            set -euo pipefail
+            brew install openssl@4
+            brew upgrade openssl@4
+            echo "openssl@4 prefix=$(brew --prefix openssl@4)"
+
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby/releases
-        uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0 # v1.342.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: '3.3'
 
