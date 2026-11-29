@@ -4,9 +4,9 @@ updates:
   - package-ecosystem: 'npm'
     # Look for `package.json` and `lock` files in the `root` directory
     directory: '/'
-    # Check the npm registry for updates every day (weekdays)
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
     cooldown:
       default-days: 7
       semver-major-days: 7
@@ -39,7 +39,8 @@ updates:
     # default location of `.github/workflows`
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
     cooldown:
       default-days: 7
     labels:
@@ -54,7 +55,8 @@ updates:
   - package-ecosystem: 'bundler'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
     cooldown:
       default-days: 7
       semver-major-days: 7
