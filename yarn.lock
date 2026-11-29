@@ -81,9 +81,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@appium/coresim@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "@appium/coresim@npm:2.1.0"
+"@appium/coresim@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "@appium/coresim@npm:2.1.1"
   dependencies:
     "@appium/support": "npm:^8.0.0-beta.7"
     asyncbox: "npm:^7.0.0"
@@ -91,7 +91,7 @@ __metadata:
     node-addon-api: "npm:^8.5.0"
     node-gyp: "npm:latest"
     node-gyp-build: "npm:^4.8.4"
-  checksum: 10c0/f459bb246b53cca0572d90fd3da5c7472d14a65dad0242d4d1fda685b641cc392ca5b9fa0dfab6d45d332fce0ec4a2a0b6066e45bf255be15e3233f118ca6beb
+  checksum: 10c0/a16bc37da8e8f808d10bd5ca336d4dd67d9706b3de01bd12f8c79647ff377efe13b1ac1fcf08b3f050c10a25ad4398fba5855b0b8bd6a4a48468ff45be36d619
   languageName: node
   linkType: hard
 
@@ -146,6 +146,18 @@ __metadata:
   dependencies:
     lru-cache: "npm:^11.5.2"
   checksum: 10c0/b6d05a7c0e355e2b33729aafaa643385fc4132f2dc592fe5f71e597938fdd1bb36da3c2d829d9b19c6699d2e331f413cd73b36fe87e1f2f84f11db6478022f39
+  languageName: node
+  linkType: hard
+
+"@appium/media-proxy@npm:1.1.0":
+  version: 1.1.0
+  resolution: "@appium/media-proxy@npm:1.1.0"
+  dependencies:
+    "@appium/support": "npm:^8.0.0-beta.7"
+    node-addon-api: "npm:^8.5.0"
+    node-gyp: "npm:latest"
+    node-gyp-build: "npm:^4.8.4"
+  checksum: 10c0/7f970e152d123dd87988a209353e013405e3fc618b79083752999c5d6dbd535ea7abe3b7829d83f4c5a051d89ab158618f2115af6d114ecaecd7265a8a048559
   languageName: node
   linkType: hard
 
@@ -6855,24 +6867,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"appium-android-driver@npm:15.4.0":
-  version: 15.4.0
-  resolution: "appium-android-driver@npm:15.4.0"
+"appium-android-driver@npm:15.4.5":
+  version: 15.4.5
+  resolution: "appium-android-driver@npm:15.4.5"
   dependencies:
     "@appium/support": "npm:^8.0.0-beta.7"
     appium-adb: "npm:^17.0.4"
     appium-chromedriver: "npm:^10.0.6"
-    asyncbox: "npm:^7.0.0"
+    asyncbox: "npm:^7.1.0"
     axios: "npm:^1.18.0"
     dayjs: "npm:^1.11.21"
-    io.appium.settings: "npm:^9.2.1"
+    io.appium.settings: "npm:^9.2.3"
     lru-cache: "npm:^11.1.0"
     semver: "npm:^7.0.0"
     teen_process: "npm:^5.0.0"
     ws: "npm:^8.0.0"
   peerDependencies:
     appium: ^4.0.0-beta.8
-  checksum: 10c0/7029674d6b962f04fc8c98210226b1be745c75d064742ee4dd4b23e58802886f240b883de2e69cfd64654706d8ce71f805873725cf17623eddb1803eca9d7720
+  checksum: 10c0/c78313d67cdf9c231004bd8a8943a53c4480701a4f0956403fc20d2f9647d7592bd88e4abc041ffeb18db7d8d759cf6a8f80f28a1c00d3b7a186e7adea943a6d
   languageName: node
   linkType: hard
 
@@ -6892,9 +6904,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"appium-ios-remotexpc@npm:6.1.2, appium-ios-remotexpc@npm:^6.1.2":
-  version: 6.1.2
-  resolution: "appium-ios-remotexpc@npm:6.1.2"
+"appium-ios-remotexpc@npm:6.1.4, appium-ios-remotexpc@npm:^6.1.4":
+  version: 6.1.4
+  resolution: "appium-ios-remotexpc@npm:6.1.4"
   dependencies:
     "@appium/strongbox": "npm:^3.0.0-beta.1"
     "@appium/support": "npm:^8.0.0-beta.7"
@@ -6906,22 +6918,22 @@ __metadata:
     minimatch: "npm:^11.0.1"
     node-devicectl: "npm:^3.0.3"
     path-to-regexp: "npm:^9.0.0"
-  checksum: 10c0/bb260cdac3a02bd4351fc396ec4b05680b22e7cbc7e6a9feb5f533d713d7af52f06a8f4a123a877f5256a57b80ebf7742eada7e2c188dd39c0ab08c840b0a874
+  checksum: 10c0/659ada1f01ff6dbe3018f570cb7d310e7fe6fe682a08fc7f7ca009f2d0a49b43c6273040688705694e20e59a92aebeef5f4a4a35e5e64bd2a642308419d18123
   languageName: node
   linkType: hard
 
-"appium-ios-simulator@npm:11.1.1":
-  version: 11.1.1
-  resolution: "appium-ios-simulator@npm:11.1.1"
+"appium-ios-simulator@npm:11.1.2":
+  version: 11.1.2
+  resolution: "appium-ios-simulator@npm:11.1.2"
   dependencies:
-    "@appium/coresim": "npm:^2.1.0"
+    "@appium/coresim": "npm:^2.1.1"
     "@appium/support": "npm:^8.0.0-beta.7"
     "@xmldom/xmldom": "npm:^0.x"
     appium-xcode: "npm:^8.0.4"
     asyncbox: "npm:^7.0.0"
     semver: "npm:^7.8.5"
     teen_process: "npm:^5.0.0"
-  checksum: 10c0/c97f60a0e0ca32008193f9068827f36083894f09167d1afb256aaa734d0b6f3670e56c718475ffc533918d5a9bf58de45c80839cf6200b4ed53b576eb7124c37
+  checksum: 10c0/f1b983c19213db1ed6c48f74629c39d15633239e89bcdd60ab760bc971d9e25363b5633cdb572ebf602036eb64612d97ad11239d8103365eba80e3f5a6ee9d52
   languageName: node
   linkType: hard
 
@@ -6937,30 +6949,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"appium-remote-debugger@npm:19.1.20":
-  version: 19.1.20
-  resolution: "appium-remote-debugger@npm:19.1.20"
+"appium-remote-debugger@npm:19.1.24":
+  version: 19.1.24
+  resolution: "appium-remote-debugger@npm:19.1.24"
   dependencies:
     "@appium/base-driver": "npm:^11.0.0-beta.7"
     "@appium/support": "npm:^8.0.0-beta.7"
-    appium-ios-remotexpc: "npm:^6.1.2"
+    appium-ios-remotexpc: "npm:^6.1.4"
     asyncbox: "npm:^7.0.0"
     teen_process: "npm:^5.0.0"
-  checksum: 10c0/8fe40f156824c981b8d6bbde32c148fc489b9c98be6b5c613521259124845e1ae3b96c49e7d4ce21b46969c82aa7c0b3394a3a2d609a98af1b574164d6897266
+  checksum: 10c0/b71b187d3626a4c96045fcb959c5568cb1b14fc009f11ef395cdeb9b0ac30e7de252dad244787443792319f99e3d626b1d0dd6d4f8be001f58f496d88a1c3ef6
   languageName: node
   linkType: hard
 
 "appium-uiautomator2-driver@npm:^9.2.2":
-  version: 9.2.2
-  resolution: "appium-uiautomator2-driver@npm:9.2.2"
+  version: 9.3.0
+  resolution: "appium-uiautomator2-driver@npm:9.3.0"
   dependencies:
     "@appium/css-locator-to-native": "npm:2.0.1"
     appium-adb: "npm:17.0.4"
-    appium-android-driver: "npm:15.4.0"
-    appium-uiautomator2-server: "npm:11.0.8"
-    asyncbox: "npm:7.0.0"
+    appium-android-driver: "npm:15.4.5"
+    appium-uiautomator2-server: "npm:11.1.1"
+    asyncbox: "npm:7.1.0"
     axios: "npm:1.21.1"
-    io.appium.settings: "npm:9.2.1"
+    io.appium.settings: "npm:9.2.3"
     sharp: "npm:0.35.5"
     teen_process: "npm:5.0.1"
   peerDependencies:
@@ -6968,20 +6980,20 @@ __metadata:
   dependenciesMeta:
     sharp:
       optional: true
-  checksum: 10c0/48298e7ecca3ee7a23ec5efa486ca0fadafc0b171d6b5a584eb5fd21a67032c5a26bc43daa0d29cf47adc376ef1a9107c3b0a702c37208cef6bec0c3d608ceb7
+  checksum: 10c0/126dbd53fd2aae3ca9c32b64054a5398a4546637240ee3952e4c2159dc23a6f2b5c7579614f9978fbb3350db55176769ede40e2733a45a6caca4a44262889748
   languageName: node
   linkType: hard
 
-"appium-uiautomator2-server@npm:11.0.8":
-  version: 11.0.8
-  resolution: "appium-uiautomator2-server@npm:11.0.8"
-  checksum: 10c0/be1913ad6c77d9878f93a6cf3e5030e79a0c482b930e21b6458c3ca50613caa89f68fda41632365f894e23ee049ec56dbf3623f7afea3faf2f05beb50fbf1fdc
+"appium-uiautomator2-server@npm:11.1.1":
+  version: 11.1.1
+  resolution: "appium-uiautomator2-server@npm:11.1.1"
+  checksum: 10c0/4e37ee7be036953364b0e6c7f094c453e61e3b59074a558b4f4ca3430bc7e13931f1b80856b2e715d2ad27299d209df5457435bd82e47b5373041b01ebb93000
   languageName: node
   linkType: hard
 
-"appium-webdriveragent@npm:17.0.12":
-  version: 17.0.12
-  resolution: "appium-webdriveragent@npm:17.0.12"
+"appium-webdriveragent@npm:17.0.13":
+  version: 17.0.13
+  resolution: "appium-webdriveragent@npm:17.0.13"
   dependencies:
     "@appium/base-driver": "npm:^11.0.0-beta.7"
     "@appium/strongbox": "npm:^3.0.0-beta.1"
@@ -6989,7 +7001,7 @@ __metadata:
     asyncbox: "npm:^7.0.0"
     axios: "npm:^1.21.0"
     teen_process: "npm:^5.0.0"
-  checksum: 10c0/c4fd97f50f92c04a7649281ad4dda3b001fe63dbadd92e636ab63d0e0c40c52ab49c20776dd61ab0a670685579a6b8cb503795bfef17adfc0b858f4b6ffefd56
+  checksum: 10c0/0cc24b3003c8c242e215b844df0fa265380cdf439ff927668ab5694904510d892b947993edc4eae6cb92479b24b6df40ee581bee32560acb2760307cd3ff79f0
   languageName: node
   linkType: hard
 
@@ -7006,15 +7018,16 @@ __metadata:
   linkType: hard
 
 "appium-xcuitest-driver@npm:^13.1.3":
-  version: 13.1.3
-  resolution: "appium-xcuitest-driver@npm:13.1.3"
+  version: 13.6.1
+  resolution: "appium-xcuitest-driver@npm:13.6.1"
   dependencies:
     "@appium/css-locator-to-native": "npm:2.0.1"
+    "@appium/media-proxy": "npm:1.1.0"
     "@appium/strongbox": "npm:3.0.0"
-    appium-ios-remotexpc: "npm:6.1.2"
-    appium-ios-simulator: "npm:11.1.1"
-    appium-remote-debugger: "npm:19.1.20"
-    appium-webdriveragent: "npm:17.0.12"
+    appium-ios-remotexpc: "npm:6.1.4"
+    appium-ios-simulator: "npm:11.1.2"
+    appium-remote-debugger: "npm:19.1.24"
+    appium-webdriveragent: "npm:17.0.13"
     appium-xcode: "npm:8.0.4"
     asyncbox: "npm:7.1.0"
     axios: "npm:1.21.1"
@@ -7029,11 +7042,13 @@ __metadata:
     winston: "npm:3.19.0"
     ws: "npm:8.23.0"
   peerDependencies:
-    appium: ^4.0.0-beta.8
+    appium: ^4.0.0
   dependenciesMeta:
+    "@appium/media-proxy":
+      optional: true
     sharp:
       optional: true
-  checksum: 10c0/01149d98f074cbb1705aac34eb65a93f78ded2af9b79dd397ad2e1b1b5387e41ab593f5151b95dbd13e847828836d90e46fb88ed766e7d8136a75e5627df338a
+  checksum: 10c0/af9178be080b095b16deddccc0c3d0eea0d140f4b0ee1e5610c5d9e8ab36263dddd67bd2f1b4df8a7916ae0ac495c9952cf421709521dd5fc68dd90a3de91770
   languageName: node
   linkType: hard
 
@@ -7336,14 +7351,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"asyncbox@npm:7.0.0":
-  version: 7.0.0
-  resolution: "asyncbox@npm:7.0.0"
-  checksum: 10c0/354c96857dd340c1173a935e24b97c22d68e2a52207e932e5fd919186f77db9a98624c6239be6d6bf5733abf33de581832354ada8acacb215b042fe54e610c18
-  languageName: node
-  linkType: hard
-
-"asyncbox@npm:7.1.0, asyncbox@npm:^7.0.0":
+"asyncbox@npm:7.1.0, asyncbox@npm:^7.0.0, asyncbox@npm:^7.1.0":
   version: 7.1.0
   resolution: "asyncbox@npm:7.1.0"
   checksum: 10c0/e2b3cccf298f313a86ee33fb77627a037b6a424d3638c48ce4ee886fcb7db8639a8b09562d57bdd0a2adf179ae2ca02bc9231607352db20e883eca78f6cb4ecd
@@ -11874,9 +11882,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"io.appium.settings@npm:9.2.1, io.appium.settings@npm:^9.2.1":
-  version: 9.2.1
-  resolution: "io.appium.settings@npm:9.2.1"
+"io.appium.settings@npm:9.2.3, io.appium.settings@npm:^9.2.3":
+  version: 9.2.3
+  resolution: "io.appium.settings@npm:9.2.3"
   dependencies:
     "@appium/logger": "npm:^3.0.0-beta.2"
     asyncbox: "npm:^7.0.0"
@@ -11884,7 +11892,7 @@ __metadata:
     teen_process: "npm:^5.0.0"
   peerDependencies:
     appium-adb: ^17.0.0
-  checksum: 10c0/2f86dcc89e82c2d9d76be5f4627c188a2b6153502524596adb1f8c0b4684dd988d6aaca7d7f85b796d65ee4f4d183ea53a1bccbc33456edd3b0c28c9e37d49b3
+  checksum: 10c0/17946577a90fdd16a327362857645a7223d3b3e2f97a6193cb86f286cfd5c53d0825381dde07b09306bbcd32f941bcf66ef6f7398c50c258c6fe98fbc5daebd3
   languageName: node
   linkType: hard
 
