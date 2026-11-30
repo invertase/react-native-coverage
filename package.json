@@ -121,7 +121,7 @@
     "react": "19.3.1",
     "react-native": "0.88.1",
     "react-native-builder-bob": "^0.44.1",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "ts-jest": "^29.4.15",
     "turbo": "^2.11.13",
     "typescript": "^6.0.3"
