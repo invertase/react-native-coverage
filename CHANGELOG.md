@@ -1,3 +1,12 @@
+## [0.2.4](https://github.com/invertase/react-native-coverage/compare/v0.2.3...v0.2.4) (2026-12-01)
+
+### Bug Fixes
+
+* align semantic-release plugins for v26 changelog writer ([b43b161](https://github.com/invertase/react-native-coverage/commit/b43b1616bafef42a7f2621f1fbce31e30ce7f2d9))
+* keep example-dynamic on Babel 7 with RN tooling ([eaed94e](https://github.com/invertase/react-native-coverage/commit/eaed94e0621a1e11249b7d38e77f4dee780c7709))
+* run CI on merge_group for merge queue checks ([d5def2d](https://github.com/invertase/react-native-coverage/commit/d5def2de55c8aef63290e53d9e82951d327a31ad))
+* set the WebDriverAgent simulator deployment target to 15.1 ([34a1ed1](https://github.com/invertase/react-native-coverage/commit/34a1ed1711e2a157dda8fa49d31e668d0a88707a))
+
 ## [0.2.3](https://github.com/invertase/react-native-coverage/compare/v0.2.2...v0.2.3) (2026-11-15)
 
 ### Bug Fixes
