@@ -28,6 +28,19 @@ export {
 } from './assert-coverage';
 export type { AssertResult, AssertCoverageOptions } from './assert-coverage';
 export {
+  parseLcovShow,
+  parseJacocoShow,
+  formatShowReport,
+  planShow,
+} from './show-coverage';
+export type {
+  ShowFile,
+  ShowReportInput,
+  ShowPlanOptions,
+  ShowPlan,
+  ShowSection,
+} from './show-coverage';
+export {
   walkFiles,
   collectCoverageObjects,
   resolveIosCoverageContext,
