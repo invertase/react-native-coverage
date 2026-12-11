@@ -25,6 +25,8 @@ rn-coverage js pull [--platform android|ios] [--device <id>] [--output <dir>]
 rn-coverage js report --input <path> [--output <dir>] [--cwd <path>] [--nyc-config <path>]
 
 rn-coverage assert [--platform ios|android|all] [--lcov <path>] [--jacoco-xml <path>]
+
+rn-coverage show [--lcov <path>] [--jacoco-xml <path>] [--file <substring>]
 ```
 
 ### Global flags
@@ -34,8 +36,8 @@ These flags apply to every command.
 | Flag | Default | What it does |
 |------|---------|--------------|
 | `-c, --config <path>` | `react-native-coverage.config.js` in the current folder | Path to the config file |
-| `--strict` | from config, `true` | Exits with 2 when a report is missing or has no hits |
-| `--no-strict` | | Warns and exits with 0 on the same conditions. Not for CI. |
+| `--strict` | from config, `true` | Exits with 2 when pull, export, report, or assert finds a missing report or no matched hits. `show` exits 0 when it prints missed lines, and exits 2 when its report is missing or has no source files |
+| `--no-strict` | | Warns and exits with 0 on those same conditions. Not for CI. |
 
 ### android pull
 
@@ -135,6 +137,20 @@ Checks the LCOV and JaCoCo XML after the pipeline and exits 2 when either has no
 | `--lcov <path>` | `assert.defaultLcovPath` from config | LCOV file that must have hits in `assert.lcovPathIncludes` |
 | `--jacoco-xml <path>` | `assert.defaultJacocoXmlPath` from config | JaCoCo XML that must have `LINE` hits in `assert.jacocoPackageIncludes` |
 
+### show
+
+Prints missed lines from LCOV and JaCoCo XML files that are already on disk. It reads those reports only. It does not run tests.
+
+Missed lines exit 0. A fully covered report exits 0. `show` does not apply `assert.lcovPathIncludes` or `assert.jacocoPackageIncludes`. Those filters belong to `assert`.
+
+With no `--lcov` or `--jacoco-xml` flag, `show` reads `assert.defaultLcovPath` and `assert.defaultJacocoXmlPath`. A missing default is skipped. Exit 2 in that no-flag case happens only when both defaults are missing, or when a default that exists has no source files. With `--no-strict`, a missing or empty report warns and exits 0.
+
+| Flag | Default | What it does |
+|------|---------|--------------|
+| `--lcov <path>` | `assert.defaultLcovPath` when neither report flag is passed | LCOV file to print. The header uses the path as given |
+| `--jacoco-xml <path>` | `assert.defaultJacocoXmlPath` when neither report flag is passed | JaCoCo XML file to print. The header uses the path as given |
+| `--file <substring>` | | Repeatable. Print only files whose path contains the substring. Multiple values match if any one matches. With no `--file`, every file is printed |
+
 ## Exit codes
 
 The CLI uses these exit codes.
@@ -143,7 +159,7 @@ The CLI uses these exit codes.
 |------|---------|
 | 0 | Success. With `--no-strict`, an empty report also exits 0 with a warning. |
 | 1 | Error: bad invocation or a tool failure. |
-| 2 | No hits, or a report file is missing, in strict mode. |
+| 2 | Strict mode. Pull, export, report, and assert: a report is missing or has no matched hits. `show`: a requested report is missing or has no source files. Missed lines printed by `show` exit 0. |
 
 ### Strict mode and assert
 
@@ -159,5 +175,6 @@ Each command exits with 2 in these cases.
 | `ios export` | No `.profraw`, or the LCOV has no path matching `assert.lcovPathIncludes` with `LH` above 0 |
 | `ios report`, `ios summary` | No `profdata` file; requires a prior `ios export` run |
 | `assert` | The LCOV or the JaCoCo XML has no matched hits |
+| `show` | A requested report is missing or has no source files. With no flags, only when both default reports are missing, or a default that exists has no source files |
 
 The matchers and default report paths are the `assert.*` keys on [Configuration](/reference/config). For more information about exit code 2, see [Empty or missing coverage](/troubleshooting/empty-coverage).

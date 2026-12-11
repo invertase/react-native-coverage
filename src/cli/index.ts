@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { Command } from 'commander';
 
 import { assertCoverage } from '../assert-coverage';
@@ -26,6 +29,8 @@ import {
   pullIosJsCoverage,
   reportJsCoverage,
 } from '../js-coverage';
+import { planShow } from '../show-coverage';
+import type { ShowReportInput } from '../show-coverage';
 
 export { EXIT_OK, EXIT_ERROR, EXIT_STRICT_EMPTY };
 
@@ -46,9 +51,67 @@ function applyStrictOverride(
   return config;
 }
 
+function readReportText(filePath: string): string | null {
+  try {
+    return fs.readFileSync(filePath, 'utf8');
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      'code' in error &&
+      (error as NodeJS.ErrnoException).code === 'ENOENT'
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+function showInputsFrom(
+  opts: { lcov?: string; jacocoXml?: string },
+  config: CoverageConfig
+): ShowReportInput[] {
+  if (opts.lcov !== undefined || opts.jacocoXml !== undefined) {
+    const inputs: ShowReportInput[] = [];
+    if (opts.lcov !== undefined) {
+      inputs.push({
+        kind: 'lcov',
+        reportPath: opts.lcov,
+        text: readReportText(opts.lcov),
+        requested: true,
+      });
+    }
+    if (opts.jacocoXml !== undefined) {
+      inputs.push({
+        kind: 'jacoco',
+        reportPath: opts.jacocoXml,
+        text: readReportText(opts.jacocoXml),
+        requested: true,
+      });
+    }
+    return inputs;
+  }
+
+  const lcovPath = config.assert.defaultLcovPath;
+  const jacocoPath = config.assert.defaultJacocoXmlPath;
+  return [
+    {
+      kind: 'lcov',
+      reportPath: lcovPath,
+      text: readReportText(path.resolve(process.cwd(), lcovPath)),
+      requested: false,
+    },
+    {
+      kind: 'jacoco',
+      reportPath: jacocoPath,
+      text: readReportText(path.resolve(process.cwd(), jacocoPath)),
+      requested: false,
+    },
+  ];
+}
+
 function rootOptsFrom(cmd: Command): RootOpts {
-  // android/ios subcommands: parent.parent is program
-  // assert: parent is program
+  // Nested commands (android/ios/js): parent.parent is the program.
+  // Top-level commands (assert, show): parent is the program.
   const parent = cmd.parent;
   if (parent?.parent) {
     return (parent.parent.opts() ?? {}) as RootOpts;
@@ -71,7 +134,7 @@ async function main(): Promise<void> {
   program
     .name('rn-coverage')
     .description(
-      'Native coverage CLI for React Native (pull / export / report / summary / assert). Pattern C: dedicated test apps only.'
+      'Native coverage CLI for React Native (pull / export / report / summary / assert / show). Pattern C: dedicated test apps only.'
     )
     .option('-c, --config <path>', 'Path to react-native-coverage.config.js')
     .option('--strict', 'Fail with exit 2 when artifacts/hits are empty')
@@ -424,6 +487,45 @@ async function main(): Promise<void> {
         );
       }
       process.exitCode = result.code;
+    });
+
+  program
+    .command('show')
+    .description('Print missed lines from existing LCOV and JaCoCo reports')
+    .option('--lcov <path>', 'LCOV file to read')
+    .option('--jacoco-xml <path>', 'JaCoCo XML file to read')
+    .option(
+      '--file <substring>',
+      'Print files whose path contains this substring (repeatable)',
+      (value: string, previous: string[]) => previous.concat(value),
+      [] as string[]
+    )
+    .action(async (opts, cmd) => {
+      const rootOpts = rootOptsFrom(cmd);
+      const config = applyStrictOverride(
+        await loadCoverageConfig(process.cwd(), rootOpts.config),
+        rootOpts
+      );
+      try {
+        const result = planShow(showInputsFrom(opts, config), {
+          strict: config.strict,
+          fileFilters: Array.isArray(opts.file) ? opts.file : [],
+        });
+        if (result.stdout.length > 0) {
+          process.stdout.write(result.stdout);
+        }
+        const writeWarning =
+          result.code === EXIT_OK ? console.warn : console.error;
+        for (const warning of result.warnings) {
+          writeWarning(`[rn-coverage] show: ${warning}`);
+        }
+        if (result.code !== EXIT_OK) {
+          process.exitCode = result.code;
+        }
+      } catch (error) {
+        console.error(`[rn-coverage] ${(error as Error).message}`);
+        process.exitCode = mapErrorToExit(error);
+      }
     });
 
   await program.parseAsync(process.argv);
