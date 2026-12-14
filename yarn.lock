@@ -5159,10 +5159,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/typescript-config@npm:0.88.1":
-  version: 0.88.1
-  resolution: "@react-native/typescript-config@npm:0.88.1"
-  checksum: 10c0/a15eb36861842dbe699ac282e8254304b3f1ae929d91f742aa9a2177438d29ebb9e95a3f7eddba64e6ac5550bb8bb0da6fab6b77e4ebe17561fcb9cf9c678c5b
+"@react-native/typescript-config@npm:0.88.2":
+  version: 0.88.2
+  resolution: "@react-native/typescript-config@npm:0.88.2"
+  checksum: 10c0/a50ff6a360498977e07e0d31f57d41ab5fe32717a5c30ad33e9248214ee0784e3c15b551efbb30f791d6f316f8c5cd6d423492534830361438c2850495ec98ce
   languageName: node
   linkType: hard
 
@@ -16369,7 +16369,7 @@ __metadata:
     "@react-native-community/cli-platform-ios": "npm:21.0.0"
     "@react-native/babel-preset": "npm:0.88.1"
     "@react-native/metro-config": "npm:0.88.1"
-    "@react-native/typescript-config": "npm:0.88.1"
+    "@react-native/typescript-config": "npm:0.88.2"
     "@types/react": "npm:^19.3.0"
     coverage-fixture: "workspace:*"
     react: "npm:19.3.1"
