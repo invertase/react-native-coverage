@@ -5082,13 +5082,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/eslint-config@npm:0.88.1":
-  version: 0.88.1
-  resolution: "@react-native/eslint-config@npm:0.88.1"
+"@react-native/eslint-config@npm:0.88.2":
+  version: 0.88.2
+  resolution: "@react-native/eslint-config@npm:0.88.2"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@babel/eslint-parser": "npm:^7.25.1"
-    "@react-native/eslint-plugin": "npm:0.88.1"
+    "@react-native/eslint-plugin": "npm:0.88.2"
     "@typescript-eslint/eslint-plugin": "npm:^8.59.2"
     "@typescript-eslint/parser": "npm:^8.59.2"
     eslint-config-prettier: "npm:^8.5.0"
@@ -5101,14 +5101,14 @@ __metadata:
   peerDependencies:
     eslint: ^8.0.0 || ^9.0.0
     prettier: ">=2"
-  checksum: 10c0/70728d9b072f50ba0bba7f0da50fb0ba717f4a639927bd9f0d8238c7f4d402d6bc4cb0de3f8a9a1468c4222011c202aa5a0247e26d2d2fff3018f7dcadc7237c
+  checksum: 10c0/d4e2d846fce057ca6d2574ab29fc190488dced3d23db8358f3e10e1cada935408b2de6a61ab51b595405f5d4d0478648e38aa0bd08e00b0f9b08aceac820371e
   languageName: node
   linkType: hard
 
-"@react-native/eslint-plugin@npm:0.88.1":
-  version: 0.88.1
-  resolution: "@react-native/eslint-plugin@npm:0.88.1"
-  checksum: 10c0/2b83c9cc9559fc0b1bdd72e9a4facbc6c0c16b2eed22434b6639937da2a9ab525f33a4dcb2f0b060fe4217d21301fca186ed329658417e05d7296a2b0be1d703
+"@react-native/eslint-plugin@npm:0.88.2":
+  version: 0.88.2
+  resolution: "@react-native/eslint-plugin@npm:0.88.2"
+  checksum: 10c0/41586e241b7a906752749263ad55a333aa3e33eebbcec5079ff84af0001ba63ce83663826e298f5c7a960e3376d855a1f714c43c270f4b6e9a1266fea51ca976
   languageName: node
   linkType: hard
 
@@ -16404,7 +16404,7 @@ __metadata:
     "@eslint/eslintrc": "npm:^3.3.7"
     "@eslint/js": "npm:^9.39.5"
     "@react-native/babel-preset": "npm:0.88.1"
-    "@react-native/eslint-config": "npm:0.88.1"
+    "@react-native/eslint-config": "npm:0.88.2"
     "@semantic-release/changelog": "npm:^7.0.0"
     "@semantic-release/commit-analyzer": "npm:^14.0.0-beta.5"
     "@semantic-release/git": "npm:^11.0.1"
